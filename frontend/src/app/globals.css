@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f5f7f9;
+  --bg-ink: #0f172a;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f4f8;
+  --border-hairline: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --accent-primary: #0f766e;
+  --accent-primary-hover: #0d635c;
+  --accent-danger: #be123c;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--ink-primary);
+  --font-sans: var(--font-sans), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  accent-color: var(--accent-primary);
+}
+
+/* Native <details> progressive-enhancement slide animation */
+details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.24s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Native <progress> styling + fallback when accent-color is unsupported */
+progress.budget-progress {
+  appearance: none;
+  border: none;
+  background-color: var(--bg-subtle);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+@supports not (accent-color: var(--accent-primary)) {
+  progress.budget-progress::-webkit-progress-bar {
+    background-color: var(--bg-subtle);
+    border-radius: 9999px;
+  }
+
+  progress.budget-progress::-webkit-progress-value {
+    background-color: var(--accent-primary);
+    border-radius: 9999px;
+  }
+
+  progress.budget-progress::-moz-progress-bar {
+    background-color: var(--accent-primary);
+    border-radius: 9999px;
+  }
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

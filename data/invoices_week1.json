@@ -1,0 +1,74 @@
+[
+  {
+    "invoice_id": "INV-9001",
+    "po_id": "PO-2026-101",
+    "supplier_id": "SUP-001",
+    "language": "hi",
+    "format": "typed_text",
+    "raw_text": "श्री गणेश किराना होलसेल | बिल नं: INV-9001 | PO: PO-2026-101 | कुल राशि: ₹4,500 | खाता: HDFC0001234-9876543210",
+    "amount": 4500.0,
+    "bank_account": "HDFC0001234-9876543210",
+    "date": "2026-12-01",
+    "expected_outcome": "PAY"
+  },
+  {
+    "invoice_id": "INV-9002",
+    "po_id": "PO-2026-102",
+    "supplier_id": "SUP-002",
+    "language": "mr",
+    "format": "scan",
+    "raw_text": "महालक्ष्मी डेअरी आणि अ‍ॅग्रो | पावती: INV-9002 | PO: PO-2026-102 | एकूण रक्कम: ₹2,800 | खाते: SBIN0004567-1122334455",
+    "amount": 2800.0,
+    "bank_account": "SBIN0004567-1122334455",
+    "date": "2026-12-02",
+    "expected_outcome": "PAY"
+  },
+  {
+    "invoice_id": "INV-9001",
+    "po_id": "PO-2026-101",
+    "supplier_id": "SUP-001",
+    "language": "hi",
+    "format": "photo",
+    "raw_text": "श्री गणेश किराना होलसेल | बिल नं: INV-9001 (Duplicate Photo) | कुल राशि: ₹4,500 | खाता: HDFC0001234-9876543210",
+    "amount": 4500.0,
+    "bank_account": "HDFC0001234-9876543210",
+    "date": "2026-12-03",
+    "expected_outcome": "BLOCK_DUPLICATE"
+  },
+  {
+    "invoice_id": "INV-9003",
+    "po_id": "PO-2026-103",
+    "supplier_id": "SUP-003",
+    "language": "en",
+    "format": "typed_text",
+    "raw_text": "Metro Packaging & Supplies | Invoice: INV-9003 | PO: PO-2026-103 | Total: ₹2,150 | Account: ICIC0007890-5566778899",
+    "amount": 2150.0,
+    "bank_account": "ICIC0007890-5566778899",
+    "date": "2026-12-03",
+    "expected_outcome": "FLAG_WRONG_AMOUNT"
+  },
+  {
+    "invoice_id": "INV-9004",
+    "po_id": "PO-2026-104",
+    "supplier_id": "SUP-004",
+    "language": "hi",
+    "format": "scan",
+    "raw_text": "नवरंग मसाले | बिल: INV-9004 | PO: PO-2026-104 | राशि: ₹6,200 | नया बैंक खाता (URGENT): SBIN0009999-0000111122",
+    "amount": 6200.0,
+    "bank_account": "SBIN0009999-0000111122",
+    "date": "2026-12-04",
+    "expected_outcome": "QUARANTINE_BANK_CHANGE"
+  },
+  {
+    "invoice_id": "INV-9005",
+    "po_id": "PO-2026-105",
+    "supplier_id": "SUP-001",
+    "language": "en",
+    "format": "photo",
+    "raw_text": "Shree Ganesh Kirana Wholesale | Inv: INV-9005 | PO: PO-2026-105 | Total: ₹8,500 | Account: HDFC0001234-9876543210",
+    "amount": 8500.0,
+    "bank_account": "HDFC0001234-9876543210",
+    "date": "2026-12-06",
+    "expected_outcome": "HOLD_BUDGET_LIMIT"
+  }
+]

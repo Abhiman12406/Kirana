@@ -1,0 +1,34 @@
+[
+  {
+    "supplier_id": "SUP-001",
+    "name": "Shree Ganesh Kirana Wholesale",
+    "language": "hi",
+    "bank_account": "HDFC0001234-9876543210",
+    "upi_id": "ganeshwholesale@okhdfcbank",
+    "status": "verified"
+  },
+  {
+    "supplier_id": "SUP-002",
+    "name": "Mahalaxmi Dairy & Agro",
+    "language": "mr",
+    "bank_account": "SBIN0004567-1122334455",
+    "upi_id": "mahalaxmidairy@oksbi",
+    "status": "verified"
+  },
+  {
+    "supplier_id": "SUP-003",
+    "name": "Metro Packaging & Supplies",
+    "language": "en",
+    "bank_account": "ICIC0007890-5566778899",
+    "upi_id": "metropack@okicici",
+    "status": "verified"
+  },
+  {
+    "supplier_id": "SUP-004",
+    "name": "Navrang Spices & Pulses",
+    "language": "hi",
+    "bank_account": "AXIS0002345-4433221100",
+    "upi_id": "navrangspices@okaxis",
+    "status": "verified"
+  }
+]

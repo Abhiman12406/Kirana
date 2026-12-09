@@ -1,0 +1,37 @@
+[
+  {
+    "po_id": "PO-2026-101",
+    "supplier_id": "SUP-001",
+    "expected_amount": 4500.0,
+    "items": ["Toor Dal 50kg", "Basmati Rice 25kg"],
+    "date": "2026-12-01"
+  },
+  {
+    "po_id": "PO-2026-102",
+    "supplier_id": "SUP-002",
+    "expected_amount": 2800.0,
+    "items": ["Full Cream Milk 40L", "Paneer 5kg"],
+    "date": "2026-12-02"
+  },
+  {
+    "po_id": "PO-2026-103",
+    "supplier_id": "SUP-003",
+    "expected_amount": 1500.0,
+    "items": ["Carry Bags 500pcs", "Cardboard Boxes 50pcs"],
+    "date": "2026-12-03"
+  },
+  {
+    "po_id": "PO-2026-104",
+    "supplier_id": "SUP-004",
+    "expected_amount": 6200.0,
+    "items": ["Turmeric Powder 20kg", "Red Chilli 15kg"],
+    "date": "2026-12-04"
+  },
+  {
+    "po_id": "PO-2026-105",
+    "supplier_id": "SUP-001",
+    "expected_amount": 8500.0,
+    "items": ["Mustard Oil 30L", "Sugar 50kg"],
+    "date": "2026-12-06"
+  }
+]

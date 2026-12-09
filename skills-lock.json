@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "google-agents-cli-adk-code": {
+      "commit": "75e3caa3ef729da3bcde6bf3cb8f572f2bd47f4d",
+      "computedHash": "e53182177a022bb544455dac0bef4900b0c4d1f87e1ce3310f755fde9beab8b9",
+      "skillPath": "skills/google-agents-cli-adk-code/SKILL.md",
+      "source": "google/agents-cli",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
