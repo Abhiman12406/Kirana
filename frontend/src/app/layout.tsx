@@ -3,6 +3,10 @@ import {
   Noto_Sans_Devanagari,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import {
+  PageTransition,
+  ScrollProgressBar,
+} from "@/components/motion/PageTransition";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -30,7 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakarta.variable} ${notoDevanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[var(--bg-canvas)] text-[var(--ink-primary)] font-sans flex flex-col">
-        {children}
+        <ScrollProgressBar />
+        <PageTransition>{children}</PageTransition>
       </body>
     </html>
   );

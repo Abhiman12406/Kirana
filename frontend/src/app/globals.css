@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f5f7f9;
+  --bg-canvas: #edf2f7;
   --bg-ink: #0f172a;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1f4f8;
-  --border-hairline: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --bg-surface: rgba(255, 255, 255, 0.66);
+  --bg-subtle: rgba(241, 245, 249, 0.65);
+  --border-hairline: rgba(148, 163, 184, 0.28);
+  --border-strong: rgba(100, 116, 139, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.68);
+  --glass-specular: rgba(255, 255, 255, 0.9);
   --ink-primary: #0f172a;
-  --ink-secondary: #475569;
+  --ink-secondary: #334155;
   --accent-primary: #0f766e;
   --accent-primary-hover: #0d635c;
   --accent-danger: #be123c;
@@ -21,7 +23,13 @@
 }
 
 body {
-  background: var(--bg-canvas);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(at 12% 8%, rgba(20, 184, 166, 0.16) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(56, 189, 248, 0.16) 0px, transparent 46%),
+    radial-gradient(at 78% 82%, rgba(16, 185, 129, 0.11) 0px, transparent 52%),
+    radial-gradient(at 18% 84%, rgba(99, 102, 241, 0.09) 0px, transparent 50%);
+  background-attachment: fixed;
   color: var(--ink-primary);
   font-family: var(--font-sans);
   font-size: 0.9375rem;
@@ -29,24 +37,85 @@ body {
   accent-color: var(--accent-primary);
 }
 
-/* Native <details> progressive-enhancement slide animation */
-details::details-content {
-  interpolate-size: allow-keywords;
-  overflow: clip;
-  contain: layout;
+/* iOS 26 Liquid Glass material primitives */
+.liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-specular),
+    inset 0 -1px 0 0 rgba(148, 163, 184, 0.12),
+    0 10px 30px -12px rgba(15, 23, 42, 0.12),
+    0 2px 8px -2px rgba(15, 23, 42, 0.06);
 }
 
-details:not([open])::details-content {
-  block-size: 0;
+.liquid-glass-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.86) 0%,
+    rgba(15, 23, 42, 0.76) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 12px 32px -12px rgba(2, 6, 23, 0.35);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  details::details-content {
-    transition: block-size, content-visibility, display;
-    transition-duration: 0.24s;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    transition-behavior: allow-discrete;
-  }
+.liquid-glass-container {
+  background: rgba(255, 255, 255, 0.44);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
+}
+
+.liquid-glass-interactive {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    box-shadow 220ms ease,
+    border-color 180ms ease;
+}
+
+.liquid-glass-interactive:hover {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 10px 24px -10px rgba(15, 23, 42, 0.16);
+}
+
+.liquid-glass-interactive:active {
+  transform: scale(0.985);
+}
+
+/* Subtle custom scrollbar for internal inspector & chat panes */
+.subtle-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+}
+
+.subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.32);
+  border-radius: 9999px;
+}
+
+.subtle-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.5);
 }
 
 /* Native <progress> styling + fallback when accent-color is unsupported */
