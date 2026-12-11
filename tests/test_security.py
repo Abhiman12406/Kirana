@@ -11,7 +11,12 @@ from fastapi.testclient import TestClient
 
 import app.main as main_mod
 from app.main import app
-from app.security import sanitize_csv_cell, validate_whatsapp_media_url
+from app.security import (
+    get_allowed_cors_origin_regex,
+    get_allowed_cors_origins,
+    sanitize_csv_cell,
+    validate_whatsapp_media_url,
+)
 from app.whatsapp import whatsapp_service
 from app.workflow_runner import workflow_service
 
@@ -198,3 +203,24 @@ def test_list_endpoints_pagination() -> None:
 
     bad_limit = client.get("/api/invoices", params={"limit": 1000})
     assert bad_limit.status_code == 422
+
+
+def test_root_endpoint_and_cors_normalization(monkeypatch: pytest.MonkeyPatch) -> None:
+    root_resp = client.get("/")
+    assert root_resp.status_code == 200
+    assert root_resp.json()["status"] == "ok"
+    assert root_resp.json()["health"] == "/api/health"
+
+    monkeypatch.setenv(
+        "ALLOWED_CORS_ORIGINS",
+        " https://app.vercel.app/ , http://localhost:3000/ ",
+    )
+    assert get_allowed_cors_origins() == [
+        "https://app.vercel.app",
+        "http://localhost:3000",
+    ]
+
+    monkeypatch.delenv("ALLOWED_CORS_ORIGIN_REGEX", raising=False)
+    assert get_allowed_cors_origin_regex() is None
+    monkeypatch.setenv("ALLOWED_CORS_ORIGIN_REGEX", r"https://.*\.vercel\.app")
+    assert get_allowed_cors_origin_regex() == r"https://.*\.vercel\.app"

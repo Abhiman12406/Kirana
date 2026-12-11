@@ -41,6 +41,24 @@ Copy-Item .env.example .env
 - **Pre-Launch Gate**: Run `.\.venv\Scripts\python.exe scripts/prelaunch_check.py --production` and `pip-audit` before deploying.
 - **Rollback**: Revert the release (`git revert <commit>`) or unset `GEMINI_API_KEY` / `WHATSAPP_ACCESS_TOKEN` to fall back immediately to deterministic offline-safe mode.
 
+### 4. Cloud Deployment (Railway Backend + Vercel Frontend)
+
+#### Backend on Railway (Repo Root)
+1. Create a new Railway service from the repository root (`railpack.json` and `railway.toml` are preconfigured).
+2. Railway runs `python -m uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips=*` and probes `/api/health`.
+3. Set Railway environment variables:
+   - `APP_ENV=production` (or `development` for unauthenticated demo mode)
+   - `KIRANAPAY_API_KEY=<strong-random-secret>` (required when `APP_ENV=production`)
+   - `ALLOWED_CORS_ORIGINS=https://<your-frontend>.vercel.app`
+   - Optional: `GEMINI_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `STRIPE_SECRET_KEY` (`sk_test_*` only), `BHASHINI_USER_ID`, `BHASHINI_API_KEY`, `WHATSAPP_*`
+
+#### Frontend on Vercel (`frontend/` Root Directory)
+1. Import the repository in Vercel and set **Root Directory** to `frontend` (`frontend/vercel.json` is preconfigured).
+2. Set Vercel environment variables (server-side only — never exposed in browser JS):
+   - `BACKEND_URL=https://<your-backend>.up.railway.app`
+   - `KIRANAPAY_API_KEY=<same-secret-as-railway>` (required if backend has `KIRANAPAY_API_KEY` or `APP_ENV=production`)
+3. All browser requests go through the same-origin Next.js server proxy (`/api/backend/[...path]`), avoiding cross-origin CORS issues and keeping `KIRANAPAY_API_KEY` off the client.
+
 ### 2. Frontend (Next.js App Router)
 ```powershell
 cd frontend

@@ -61,8 +61,18 @@ def get_allowed_cors_origins() -> list[str]:
     """Return explicit CORS origins from ALLOWED_CORS_ORIGINS or local dev defaults."""
     raw = os.getenv("ALLOWED_CORS_ORIGINS", "").strip()
     if raw:
-        return [origin.strip() for origin in raw.split(",") if origin.strip()]
+        return [
+            normalized
+            for origin in raw.split(",")
+            if (normalized := origin.strip().rstrip("/"))
+        ]
     return ["http://localhost:3000", "http://127.0.0.1:3000"]
+
+
+def get_allowed_cors_origin_regex() -> str | None:
+    """Return optional CORS origin regex from ALLOWED_CORS_ORIGIN_REGEX."""
+    regex = os.getenv("ALLOWED_CORS_ORIGIN_REGEX", "").strip()
+    return regex or None
 
 
 def sanitize_csv_cell(value: object) -> str:

@@ -265,9 +265,19 @@ export class ApiError extends Error {
   }
 }
 
+export function isDirectApiMode(): boolean {
+  return (
+    process.env.NEXT_PUBLIC_DIRECT_API === "true" &&
+    Boolean((process.env.NEXT_PUBLIC_API_BASE_URL ?? "").trim())
+  );
+}
+
 export function getApiBaseUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
-  return raw.replace(/\/+$/, "");
+  if (isDirectApiMode()) {
+    const raw = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+    return raw.replace(/\/+$/, "");
+  }
+  return "/api/backend";
 }
 
 async function parseJsonResponse<T>(
@@ -291,6 +301,9 @@ async function parseJsonResponse<T>(
 }
 
 export function getApiHeaders(): Record<string, string> {
+  if (!isDirectApiMode()) {
+    return {};
+  }
   const apiKey = (process.env.NEXT_PUBLIC_API_KEY ?? "").trim();
   return apiKey ? { "X-API-Key": apiKey } : {};
 }

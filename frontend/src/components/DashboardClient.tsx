@@ -42,7 +42,7 @@ const DEFAULT_BUDGET_CAP = 15000;
 const DEFAULT_CASH_BALANCE = 20000;
 const DEFAULT_CASH_THRESHOLD = 5000;
 const CONNECTION_ERROR_HINT =
-  "Cannot reach backend at http://localhost:8000. Start uvicorn app.main:app --port 8000.";
+  "Cannot reach the KiranaPay Guard backend API. Ensure the backend service is running and BACKEND_URL is configured.";
 
 function pickDefaultRecord(
   records: ProcessedInvoiceRecord[]

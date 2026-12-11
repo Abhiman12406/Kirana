@@ -38,6 +38,7 @@ from app.db import MetricsSummary, PaymentLogEntry, ProcessedInvoiceRecord, stor
 from app.invoice_parser import ParsedInvoiceExtraction, parse_invoice_document
 from app.models import Invoice, InvoiceFormat, PurchaseOrder, Supplier
 from app.security import (
+    get_allowed_cors_origin_regex,
     get_allowed_cors_origins,
     is_production_env,
     require_api_auth,
@@ -66,6 +67,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_allowed_cors_origins(),
+    allow_origin_regex=get_allowed_cors_origin_regex(),
     allow_credentials=True,
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "Authorization", "X-API-Key"],
@@ -178,6 +180,16 @@ class AgentTopologyResponse(BaseModel):
     nodes: list[TopologyNodeInfo]
     edges: list[TopologyEdgeInfo]
     assistant_tools: list[str]
+
+
+@app.get("/")
+def root_status() -> dict[str, str]:
+    """Lightweight root status endpoint for platform probes and quick browser checks."""
+    return {
+        "status": "ok",
+        "service": "kiranapay-guard",
+        "health": "/api/health",
+    }
 
 
 @app.get("/api/health")
